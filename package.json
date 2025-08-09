@@ -1,0 +1,28 @@
+{
+  "name": "clok",
+  "version": "0.0.0",
+  "description": "A simple terminal-based time tracker",
+  "main": "dist/index.js",
+  "type": "module",
+  "bin": {
+    "clok": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts"
+  },
+  "author": "Christian Darryl",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/ink": "^2.0.3",
+    "@types/node": "^24.2.1",
+    "@types/react": "^19.1.9",
+    "tsx": "^4.20.3",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "ink": "^6.1.0",
+    "prompts": "^2.4.2",
+    "react": "^19.1.1"
+  }
+}
