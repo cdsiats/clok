@@ -1,5 +1,6 @@
 import { Box, Text, useInput } from "ink";
 import { useEffect, useState } from "react";
+import Stopwatch from "./Stopwatch.js";
 
 type TimerProps = {
   task: string;
@@ -8,17 +9,6 @@ type TimerProps = {
 export default function Timer({ task }: TimerProps) {
   const [seconds, setSeconds] = useState(0);
   const [isRunning, setIsRunning] = useState(true);
-
-  function calculateTime(totalSeconds: number): string {
-    const hours = String(Math.floor(totalSeconds / 3600))
-      .padStart(2, '0');
-    const minutes = String(Math.floor((totalSeconds % 3600) / 60))
-      .padStart(2, '0');
-    const seconds = String(totalSeconds % 60)
-      .padStart(2, '0');
-    
-    return `${hours}:${minutes}:${seconds}`;
-  }
 
   useInput((input, key) => {
     if (input === 'p') {
@@ -42,13 +32,27 @@ export default function Timer({ task }: TimerProps) {
   
   return (
     <Box
-      alignItems="center"
-      justifyContent="space-around" 
-      flexDirection="column"
-    >
-      <Text>Task: {task}</Text>
-      <Text>{calculateTime(seconds)}</Text>
-      <Text>[S]top [R]esume [P]ause</Text>
-    </Box>
+		alignItems="center"
+		justifyContent="space-around"
+		flexDirection="column"
+		padding={1}
+		borderStyle="round"
+		borderColor="cyan"
+	>
+		<Text color="yellow" bold>
+			📌 Task:
+		</Text>
+		<Text color="white" bold>
+			{task}
+		</Text>
+
+		<Stopwatch seconds={seconds} />
+
+		<Text dimColor italic>
+			Press <Text color="red">S</Text> to stop,{" "}
+			<Text color="green">R</Text> to resume,{" "}
+			<Text color="yellow">P</Text> to pause
+		</Text>
+	</Box>
   )
 }
