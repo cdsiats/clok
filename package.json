@@ -1,6 +1,6 @@
 {
   "name": "clok",
-  "version": "0.0.0",
+  "version": "0.2.2",
   "description": "A simple terminal-based time tracker",
   "main": "dist/index.js",
   "type": "module",
