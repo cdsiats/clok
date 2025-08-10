@@ -18,6 +18,11 @@ export default function Timer({ task }: TimerProps) {
     if (input === 'r') {
       setIsRunning(true);
     }
+
+    if (input === 's') {
+      //TODO: stop the timer, save elapsed time, then display
+      // the commit message.
+    }
   });
 
   useEffect(() => {
@@ -32,21 +37,21 @@ export default function Timer({ task }: TimerProps) {
   
   return (
     <Box
-		alignItems="center"
-		justifyContent="space-around"
-		flexDirection="column"
-		padding={1}
-		borderStyle="round"
-		borderColor="cyan"
-	>
-		<Text color="yellow" bold>
-			📌 Task:
-		</Text>
-		<Text color="white" bold>
-			{task}
-		</Text>
+      alignItems="center"
+      justifyContent="space-around"
+      flexDirection="column"
+      padding={1}
+      borderStyle="round"
+      borderColor="cyan"
+	  >
+      <Text color="yellow" bold>
+        📌 Task:
+      </Text>
+      <Text color="white" bold>
+        {task}
+      </Text>
 
-		<Stopwatch seconds={seconds} />
+      <Stopwatch seconds={seconds} />
 
 		<Text dimColor italic>
 			Press <Text color="red">S</Text> to stop,{" "}
